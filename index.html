@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff7eb3">
+<title>قهرمان تمیزی 🌸 پیش‌دبستانی پویندگان هدف پیشرو</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="bg-deco">
+  <div class="bg-bubble" style="width:110px;height:110px;background:#ffb3d4;top:6%;left:4%;animation-delay:0s;"></div>
+  <div class="bg-bubble" style="width:85px;height:85px;background:#a8e6ff;top:72%;left:8%;animation-delay:2s;"></div>
+  <div class="bg-bubble" style="width:120px;height:120px;background:#ffe082;top:14%;right:6%;animation-delay:4s;"></div>
+</div>
+
+<div class="app-shell">
+  <!-- HUD -->
+  <div class="hud" id="hud">
+    <div class="hud-player">
+      <div class="hud-avatar-circle" id="hudAvatarWrap">👧🏻</div>
+      <span id="hudPlayerName">قهرمان</span>
+    </div>
+    <div class="hud-progress-wrap">
+      <div class="hud-stage-label" id="hudStageLabel">مرحله ۱ از ۱۲</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="hudProgressFill"></div>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="score-pill" id="scorePill">🌟 <span id="hudScore">۰</span></div>
+      <button class="icon-btn" id="soundToggleBtn" title="قطع/وصل صدا">🔊</button>
+      <button class="icon-btn home-btn" id="homeResetBtn" title="برگشت به اول">🏠</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="screen active" id="startScreen">
+    <div class="start-top">
+      <div class="title-badge">🌸 پیش‌دبستانی پویندگان هدف پیشرو 🌸</div>
+      <h1 class="main-title">قهرمان تمیزی ✨</h1>
+      <div class="designer-credit">مربی و طراح: سمانه کسب کار • ۱۲ مرحله شاد بهداشتی</div>
+    </div>
+
+    <!-- Side-by-side Avatar + Photo Upload -->
+    <div class="start-visual-row">
+      <div class="mini-panel">
+        <div class="hero-preview" id="heroPreviewSvg"></div>
+        <div class="style-picker" id="stylePicker">
+          <button class="style-chip selected" data-style="pink">🎀</button>
+          <button class="style-chip" data-style="purple">🦋</button>
+          <button class="style-chip" data-style="mint">🌸</button>
+        </div>
+      </div>
+
+      <div class="mini-panel photo-panel">
+        <div class="photo-frame clickable-frame" id="photoFrame" title="آپلود عکس">
+          <div class="photo-placeholder" id="photoPlaceholder">
+            <span style="font-size:2.1rem;">📷</span>
+            <span>عکس تو</span>
+          </div>
+          <img id="capturedPhotoImg" alt="عکس کودک" style="display:none;">
+        </div>
+        <div class="photo-actions">
+          <button type="button" class="photo-btn primary" id="uploadPhotoBtn">📤 آپلود عکس</button>
+          <button type="button" class="photo-btn danger" id="removePhotoBtn" style="display:none;">🗑️</button>
+        </div>
+        <input type="file" id="photoFileInput" accept="image/*" style="display:none;">
+      </div>
+    </div>
+
+    <div class="photo-status" id="photoStatus">عکس آپلود کن تا روی تقدیرنامه ۲ صفحه‌ای چاپ بشه (اختیاری)</div>
+
+    <div class="name-box">
+      <label class="name-label" for="childNameInput">💖 اسمت رو بنویس قهرمان کوچولو:</label>
+      <input type="text" id="childNameInput" class="name-input" placeholder="مثلاً: سارا، باران، حلما..." maxlength="24" autocomplete="off">
+      <div class="name-error" id="nameError"></div>
+    </div>
+
+    <button class="btn-primary full-btn" id="startGameBtn">🚀 شروع ماجراجویی ۱۲ مرحله‌ای!</button>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div class="screen" id="gameScreen">
+    <div class="stage-header">
+      <h2 class="stage-title" id="stageTitle">مرحله ۱: شستن دست‌ها</h2>
+      <div class="stage-instruction" id="stageInstruction">صابون رو روی دست‌ها بکش تا میکروب‌ها برن!</div>
+    </div>
+
+    <div class="play-canvas-box" id="playBox"></div>
+
+    <div class="stage-bottom-bar">
+      <div class="stage-meter-wrap">
+        <span style="font-size:1.1rem;">✨</span>
+        <div class="stage-meter-bar">
+          <div class="stage-meter-fill" id="stageMeterFill"></div>
+        </div>
+        <div class="stage-meter-text" id="stageMeterText">۰٪</div>
+      </div>
+      <div class="stage-action-bar" id="stageActionBar"></div>
+    </div>
+
+    <!-- Stage Complete Overlay -->
+    <div class="stage-overlay" id="stageOverlay">
+      <div class="overlay-emoji" id="overlayEmoji">🎉</div>
+      <div class="overlay-title" id="overlayTitle">آفرین قهرمان!</div>
+      <div class="overlay-stage-score" id="overlayStageScore">🌟 امتیاز این مرحله: +۱۰۰</div>
+      <div class="overlay-tip" id="overlayTip">دست‌های تمیز یعنی خداحافظ میکروب‌ها!</div>
+      <button class="btn-primary" id="nextStageBtn">مرحله بعدی ⬅️</button>
+    </div>
+  </div>
+
+  <!-- FINAL SCREEN (2-PAGE CERTIFICATE & REPORT) -->
+  <div class="screen" id="finalScreen">
+    <div class="title-badge">🏆 تبریک! همه ۱۲ مرحله کامل شد 🏆</div>
+    <h2 class="main-title" id="finalHeading" style="font-size:1.4rem;margin:2px 0 4px;">آفرین قهرمان تمیزی!</h2>
+
+    <div class="cert-tabs">
+      <button class="cert-tab active" id="tabPage1">📜 صفحه ۱: تقدیرنامه</button>
+      <button class="cert-tab" id="tabPage2">🌟 صفحه ۲: کارنامه و جدول</button>
+    </div>
+
+    <div class="cert-preview-wrap">
+      <canvas id="certCanvas1" width="1684" height="1190"></canvas>
+      <canvas id="certCanvas2" width="1684" height="1190" style="display:none;"></canvas>
+    </div>
+
+    <div class="final-buttons">
+      <button class="btn-primary" id="downloadPdfBtn">📄 دانلود PDF (۲ صفحه)</button>
+      <button class="btn-purple" id="printCertBtn">🖨️ چاپ ۲ صفحه‌ای</button>
+      <button class="btn-green" id="downloadPngBtn">🖼️ ذخیره عکس</button>
+      <button class="btn-secondary" id="playAgainBtn">🏠 برگشت به اول</button>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-card">
+      <div style="font-size:2.6rem;">🏠</div>
+      <h3 style="margin:6px 0;color:#d63384;">برگشت به صفحه اول؟</h3>
+      <p style="margin:0 0 14px;font-size:0.9rem;color:#5d4173;font-weight:700;">اگر برگردی به اول، بازی جدید شروع می‌شه و امتیاز فعلی پاک می‌شه.</p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button class="btn-primary" id="confirmResetYes" style="padding:10px 20px;font-size:0.95rem;">بله، برگرد به اول</button>
+        <button class="btn-secondary" id="confirmResetNo" style="padding:10px 20px;font-size:0.95rem;">ادامه بازی</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden Print Area for clean 2-page A4 Landscape printing -->
+<div id="printArea" class="print-only">
+  <img id="printImg1" class="print-page" alt="صفحه ۱ تقدیرنامه">
+  <img id="printImg2" class="print-page" alt="صفحه ۲ کارنامه">
+</div>
+
+<script src="js/sound.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/character.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/certificate.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
